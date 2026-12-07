@@ -1,48 +1,33 @@
 # Hi, I'm Faizal Akhtar Bin Azhar
 
-I'm a full-stack software developer and Information Technology graduate from Malaysia, building applications with Java, Spring Boot, React, TypeScript, PostgreSQL and AWS.
+I'm a full-stack software developer and IT graduate based in Malaysia. I build web applications with Java, Spring Boot, React, TypeScript, PostgreSQL, and AWS. My internship work included Flutter development, QA and user acceptance testing, and application support.
+
+[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/Hollowpath/badge.svg)](https://hub.xerj.org/contributors/Hollowpath)
 
 ## Featured projects
 
 ### Counterline POS
 
-A multi-outlet retail point-of-sale system built with Java 21, Spring Boot, PostgreSQL, React and TypeScript. It is a completed `v1.0.0` portfolio release.
+A multi-outlet retail point-of-sale demo. One Spring Boot and PostgreSQL API serves a cashier till, customer display, and back-office dashboard built with React and TypeScript.
 
-- **Three interfaces from one API:** a tablet POS for cashiers and managers, a customer-facing display, and a back-office dashboard for head office and outlet managers.
-- **Multi-outlet:** each outlet has its own staff, till devices and cash registers, with sales reports in the dashboard.
-- **Transactional integrity:** idempotent payment recording, optimistic and pessimistic locking, manager-approved voids and refunds, and Flyway-managed PostgreSQL migrations.
-- **Testing and CI:** backend integration tests against real PostgreSQL (Testcontainers), Vitest and Testing Library, and Playwright smoke tests. GitHub Actions runs the backend, frontend, CDK and packaged-image checks, including a Trivy scan.
-- **AWS deployment verification:** an AWS CDK stack (VPC, ECS Fargate, RDS PostgreSQL, Secrets Manager) was deployed once on 2026-10-31 and checked with a 21-step browser acceptance run ([record](https://github.com/Hollowpath/counterline-pos/blob/main/docs/deployment-verification-2026-10-31.md)).
+- I built the checkout flow so retrying a payment request returns the original sale without recording a second payment. The demo records payments using synthetic data.
+- I separated permissions across the three apps and made manager approvals for discounts, voids, and refunds single-use.
+- I test against real PostgreSQL with Testcontainers and run Playwright smoke tests against the packaged app. The Docker walkthrough takes you from a sale at the till to the sales overview in the dashboard.
 
-**The AWS deployment was temporary and has been torn down, so there is no live demo.** To try it, run it locally with Docker as described in the README. All data is synthetic, and payments are recorded rather than processed.
-
-[Source code](https://github.com/Hollowpath/counterline-pos) · [v1.0.0 release](https://github.com/Hollowpath/counterline-pos/releases/tag/v1.0.0)
+[Source code](https://github.com/Hollowpath/counterline-pos) · [Docker walkthrough](https://github.com/Hollowpath/counterline-pos#try-the-central-flow) · [Releases](https://github.com/Hollowpath/counterline-pos/releases)
 
 ### ClaimFlow
 
-A serverless employee expense and reimbursement workflow built with TypeScript, React and AWS. Employees submit claims with receipts, managers review them, and finance administrators maintain policy and mark approved claims as paid.
+An expense claims app built with React, TypeScript, and AWS. Employees submit claims and attach receipts, managers review assigned claims, and finance administrators mark approved claims as paid.
 
-- **Serverless AWS architecture:** CloudFront and S3, API Gateway, Lambda, DynamoDB and S3 receipts, defined with AWS CDK in `ap-southeast-1`.
-- **Authentication:** Amazon Cognito sign-in with the authorization code flow and PKCE, plus a JWT authorizer on the API. Roles are checked on the server.
-- **Expense workflow:** draft, submit, review, approve or reject, resubmit and pay, with an append-only history of every change.
-- **Event-driven processing:** a DynamoDB outbox, EventBridge and SQS with a dead-letter queue clean up receipts and deleted-draft history asynchronously.
-- **Testing:** Vitest and React Testing Library, with GitHub Actions checks.
+- I enforce permissions on the server and record each accepted workflow change in an append-only history with its actor and timestamp.
+- The local demo includes seeded claims and sample users. You can open a receipt, approve or reject a claim with a comment, and see the decision in its history.
+- I defined the AWS infrastructure with CDK, using Cognito for sign-in, Lambda and DynamoDB for the API, and S3 for receipts. The hosted site requires an administrator-created account.
 
-Accounts on the live site are created by an administrator, so it isn't open to self-registration. To try the application without an account, the repository includes local demo instructions that run it on your machine with sample users and no AWS account. ClaimFlow is a portfolio project, not a production system. The repository's collaboration playbook describes how AI-assisted development was used and reviewed.
-
-[Source code](https://github.com/Hollowpath/claimflow) · [v1.0.0 release](https://github.com/Hollowpath/claimflow/releases/tag/v1.0.0) · [Live site](https://d3vq4pyeoivioy.cloudfront.net)
-
-## Open-source recognition
-
-[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/Hollowpath/badge.svg)](https://hub.xerj.org/contributors/Hollowpath)
-
-A ClaimFlow DynamoDB implementation was selected for inclusion in the XERJ Corpus Hub, with attribution to this profile and repository.
+[Source code](https://github.com/Hollowpath/claimflow) · [Five-minute local demo](https://github.com/Hollowpath/claimflow#five-minute-demo-no-aws-no-sign-in) · [Releases](https://github.com/Hollowpath/claimflow/releases) · [Hosted sign-in](https://d3vq4pyeoivioy.cloudfront.net)
 
 ## Tools I work with
 
-- **Languages:** Java, TypeScript, JavaScript, SQL
-- **Backend:** Spring Boot, Spring Security, Spring Data JPA, Flyway, Node.js
-- **Frontend:** React, Vite, Tailwind CSS
-- **Data:** PostgreSQL, DynamoDB
-- **AWS:** Lambda, API Gateway, DynamoDB, Cognito, S3, CloudFront, EventBridge, SQS, ECS Fargate, RDS, Secrets Manager, CDK
-- **Testing and delivery:** JUnit, Testcontainers, Vitest, Playwright, Docker, GitHub Actions, Git
+- **Languages and interfaces** — Java, TypeScript, JavaScript, SQL, Dart, React, Flutter
+- **Back end and data** — Spring Boot, Spring Security, PostgreSQL, DynamoDB, REST APIs
+- **Testing and delivery** — JUnit, Testcontainers, Vitest, Playwright, Docker, GitHub Actions, AWS CDK
