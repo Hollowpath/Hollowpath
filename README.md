@@ -13,7 +13,7 @@ Monthly payroll for a supported 2026 Malaysian profile, with Payroll Officer, Ad
 - Each calculation is an immutable, checksummed revision, and approval binds to the revision reviewed.
 - Roles are enforced in URL rules and method security, and the app's database role cannot change the schema.
 - "Explain my pay" is written from saved payslip figures. An optional Amazon Bedrock adapter, off by default, only orders approved statements and is sent no amounts. It has been exercised in manual live API smoke tests.
-- About 1,000 backend tests and 320 frontend tests run locally and in CI. Separately, a temporary AWS deployment was used to exercise all three roles; the test suites did not run there.
+- About 1,000 backend tests and 320 frontend tests, as recorded in local runs; GitHub Actions CI also passes on `main`. Separately, a temporary AWS deployment exercised all three roles; the test suites did not run there.
 
 <img src="https://raw.githubusercontent.com/Hollowpath/payroll-insight/main/docs/screenshots/employee-explain-my-pay-desktop-light.png" alt="Payroll Insight: Explain my pay for a February payslip" width="520">
 
